@@ -93,6 +93,12 @@ npm run test
 # Run tests with coverage + costs
 npm run test:report
 
+# Format codebase
+npm run format
+
+# Type-check TypeScript files
+npm run type-check
+
 # Run frontend tests from root
 npm run frontend:test
 
