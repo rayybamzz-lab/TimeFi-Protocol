@@ -88,7 +88,7 @@
     (id (+ (var-get vault-nonce) u1))
     (fee (/ (* amount FEE_BPS) u10000))
     (deposit (- amount fee))
-    (unlock (+ lock-blocks tenure-height))
+    (unlock (+ lock-blocks block-height))
   )
     (asserts! (not (var-get protocol-paused)) ERR_PAUSED)
     (asserts! (>= amount MIN_DEPOSIT) ERR_AMOUNT)
@@ -105,7 +105,7 @@
       {
         owner: tx-sender,
         amount: deposit,
-        lock-time: tenure-height,
+        lock-time: block-height,
         unlock-time: unlock,
         active: true,
         beneficiary: none
@@ -139,7 +139,7 @@
   )
     (asserts! (is-eq tx-sender DEPLOYER) ERR_UNAUTHORIZED)
     (asserts! (get active vault) ERR_INACTIVE)
-    (asserts! (>= tenure-height (get unlock-time vault)) ERR_LOCK_PERIOD)
+    (asserts! (>= block-height (get unlock-time vault)) ERR_LOCK_PERIOD)
 
     ;; mark inactive
     (map-set vaults id
@@ -164,7 +164,7 @@
     (asserts! (not (var-get protocol-paused)) ERR_PAUSED)
     (asserts! (is-eq (get owner vault) tx-sender) ERR_UNAUTHORIZED)
     (asserts! (get active vault) ERR_INACTIVE)
-    (asserts! (>= tenure-height (get unlock-time vault)) ERR_LOCK_PERIOD)
+    (asserts! (>= block-height (get unlock-time vault)) ERR_LOCK_PERIOD)
 
     (print { event: "withdraw-requested", id: id, owner: tx-sender, amount: (get amount vault) })
     (ok true)))
@@ -207,7 +207,7 @@
   (match (map-get? vaults id)
     vault
       (let (
-        (now tenure-height)
+        (now block-height)
         (unlock (get unlock-time vault))
       )
         (if (>= now unlock)
@@ -229,7 +229,7 @@
 (define-read-only (can-withdraw (id uint))
   (match (map-get? vaults id)
     vault
-      (ok (and (get active vault) (>= tenure-height (get unlock-time vault))))
+      (ok (and (get active vault) (>= block-height (get unlock-time vault))))
     ERR_NOT_FOUND))
 
 ;; -------------------------------------------------------
@@ -382,7 +382,7 @@
     (asserts! (is-eq tx-sender DEPLOYER) ERR_UNAUTHORIZED)
     (asserts! (get active vault) ERR_INACTIVE)
     ;; Can only claim 90 days after unlock time
-    (asserts! (>= tenure-height (+ (get unlock-time vault) BENEFICIARY_CLAIM_DELAY)) ERR_LOCK_PERIOD)
+    (asserts! (>= block-height (+ (get unlock-time vault) BENEFICIARY_CLAIM_DELAY)) ERR_LOCK_PERIOD)
 
     ;; mark inactive
     (map-set vaults id
@@ -409,7 +409,7 @@
     (asserts! (get active vault) ERR_INACTIVE)
     (asserts! (is-some beneficiary-opt) ERR_NO_BENEFICIARY)
     (asserts! (is-eq tx-sender (unwrap-panic beneficiary-opt)) ERR_UNAUTHORIZED)
-    (asserts! (>= tenure-height (+ (get unlock-time vault) BENEFICIARY_CLAIM_DELAY)) ERR_LOCK_PERIOD)
+    (asserts! (>= block-height (+ (get unlock-time vault) BENEFICIARY_CLAIM_DELAY)) ERR_LOCK_PERIOD)
 
     (print { event: "beneficiary-claim-requested", id: id, beneficiary: tx-sender, amount: (get amount vault) })
     (ok true)))
