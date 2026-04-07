@@ -52,3 +52,8 @@ settings/
 
 # Test data (contains sensitive wallet info)
 test/
+
+# Clarinet
+.clarinet/
+target/
+out/
