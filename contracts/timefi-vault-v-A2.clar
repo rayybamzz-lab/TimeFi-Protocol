@@ -79,10 +79,10 @@
     (ok true)))
 
 ;; -------------------------------------------------------
-;; PUBLIC: CREATE VAULT
-;; User deposits STX to DEPLOYER (custodian pattern)
-;; -------------------------------------------------------
-
+;; @desc create-vault: Deposits STX and creates a new time-locked vault
+;; @param amount: Total amount of STX including fee
+;; @param lock-blocks: Number of blocks to lock the funds
+;; @returns (ok uint) representing the new vault-id or (err uint)
 (define-public (create-vault (amount uint) (lock-blocks uint))
   (let (
     (id (+ (var-get vault-nonce) u1))
@@ -131,6 +131,9 @@
 ;; PUBLIC: PROCESS WITHDRAW (deployer sends STX to owner)
 ;; -------------------------------------------------------
 
+;; @desc process-withdraw: Finalizes a withdrawal request and transfers funds (admin only)
+;; @param id: The ID of the vault to process
+;; @returns (ok bool) or (err uint)
 (define-public (process-withdraw (id uint))
   (let (
     (vault (unwrap! (map-get? vaults id) ERR_NOT_FOUND))
@@ -157,6 +160,9 @@
 ;; PUBLIC: REQUEST WITHDRAW (user initiates, deployer processes)
 ;; -------------------------------------------------------
 
+;; @desc request-withdraw: Initiates a withdrawal request for an unlocked vault
+;; @param id: The ID of the vault to withdraw from
+;; @returns (ok bool) or (err uint)
 (define-public (request-withdraw (id uint))
   (let (
     (vault (unwrap! (map-get? vaults id) ERR_NOT_FOUND))
