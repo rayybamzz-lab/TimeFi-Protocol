@@ -1,4 +1,3 @@
-
 {
   "name": "timefi-protocol",
   "version": "1.0.0",
@@ -17,7 +16,8 @@
     "test:report": "vitest run --coverage --costs",
     "test:watch": "chokidar \"tests/**/*.ts\" \"contracts/**/*.clar\" -c \"npm run test:report\"",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write ."
   },
   "author": "adekunlebamz <bams.kunle@gmail.com>",
   "engines": {
