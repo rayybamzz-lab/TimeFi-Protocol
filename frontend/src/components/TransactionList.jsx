@@ -58,17 +58,18 @@ export function TransactionList({ transactions = [], loading = false }) {
  * @param {Object} props.transaction - Transaction data object
  * @returns {JSX.Element} Transaction item element
  */
+
+const TRANSACTION_TYPE_CONFIG = {
+  deposit: { label: 'Deposit', icon: '↓', color: 'green' },
+  withdraw: { label: 'Withdraw', icon: '↑', color: 'blue' },
+  'claim-rewards': { label: 'Claim Rewards', icon: '🎁', color: 'purple' },
+  emergency: { label: 'Emergency Withdraw', icon: '⚠️', color: 'red' },
+};
+
 function TransactionItem({ transaction }) {
   const { type, amount, timestamp, status, txId, vaultId } = transaction;
 
-  const typeConfig = {
-    deposit: { label: 'Deposit', icon: '↓', color: 'green' },
-    withdraw: { label: 'Withdraw', icon: '↑', color: 'blue' },
-    'claim-rewards': { label: 'Claim Rewards', icon: '🎁', color: 'purple' },
-    emergency: { label: 'Emergency Withdraw', icon: '⚠️', color: 'red' },
-  };
-
-  const config = typeConfig[type] || typeConfig.deposit;
+  const config = TRANSACTION_TYPE_CONFIG[type] || TRANSACTION_TYPE_CONFIG.deposit;
   const shortTxId = formatAddress(txId);
   const normalizedStatus = status === 'success' ? 'confirmed' : status;
 
@@ -77,7 +78,7 @@ function TransactionItem({ transaction }) {
       <div className={`transaction-icon transaction-icon-${config.color}`}>
         {config.icon}
       </div>
-      
+
       <div className="transaction-details">
         <div className="transaction-header">
           <span className="transaction-type">{config.label}</span>
@@ -85,7 +86,7 @@ function TransactionItem({ transaction }) {
             <span className="transaction-vault">Vault #{vaultId}</span>
           )}
         </div>
-        
+
         <div className="transaction-meta">
           <span className="transaction-time">
             {formatRelativeTime(timestamp)}
@@ -101,7 +102,7 @@ function TransactionItem({ transaction }) {
         </div>
 
         <div className="transaction-context">
-          <a 
+          <a
             href={`https://explorer.hiro.so/txid/${txId}?chain=${ACTIVE_NETWORK}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -114,7 +115,7 @@ function TransactionItem({ transaction }) {
           )}
         </div>
       </div>
-      
+
       <div className="transaction-amount">
         <span className={`transaction-value transaction-value-${type === 'deposit' ? 'negative' : 'positive'}`}>
           {type === 'deposit' ? '-' : '+'}{formatSTX(amount)} STX
