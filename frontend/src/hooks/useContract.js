@@ -3,6 +3,8 @@ import { principalCV } from 'timefi-sdk';
 import { useWallet } from '../context/WalletContext';
 import { createVault as createVaultTx, withdraw as withdrawTx, emergencyWithdraw as emergencyWithdrawTx, claimRewards as claimRewardsTx } from '../services/transactions';
 
+const MICROSTX_PER_STX = 1_000_000;
+
 /**
  * useContract - Hook for interacting with TimeFi vault smart contracts.
  *
@@ -81,7 +83,7 @@ export function useContract() {
     setLastError(null);
 
     try {
-      const amount = Math.floor(numericAmount * 1_000_000);
+      const amount = Math.floor(numericAmount * MICROSTX_PER_STX);
       await createVaultTx({
         amount,
         lockDuration: lockDurationBlocks,
