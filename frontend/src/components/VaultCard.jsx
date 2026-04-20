@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { useReadOnly } from '../hooks/useReadOnly';
 import './VaultCard.css';
 
+const REFRESH_INTERVAL_MS = 30000;
+const SECONDS_PER_DAY = 86400;
+
 /**
  * VaultCard - Card display for individual vault information.
  *
@@ -44,7 +47,7 @@ export function VaultCard({ vaultId }) {
 
   useEffect(() => {
     fetchVaultData();
-    const interval = setInterval(fetchVaultData, 30000); // Refresh every 30s
+    const interval = setInterval(fetchVaultData, REFRESH_INTERVAL_MS);
     return () => clearInterval(interval);
   }, [vaultId, getVault, getTimeRemaining, canWithdraw]);
 
@@ -55,8 +58,8 @@ export function VaultCard({ vaultId }) {
   const formatTime = (seconds) => {
     if (seconds <= 0) return 'Ready to withdraw';
 
-    const days = Math.floor(seconds / 86400);
-    const hours = Math.floor((seconds % 86400) / 3600);
+    const days = Math.floor(seconds / SECONDS_PER_DAY);
+    const hours = Math.floor((seconds % SECONDS_PER_DAY) / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
 
     if (days > 0) return `${days}d ${hours}h ${mins}m`;
@@ -84,12 +87,12 @@ export function VaultCard({ vaultId }) {
   const bot = vault.bot ?? vault['approved-bot'] ?? null;
   const urgencyLabel = canWithdrawNow
     ? 'Withdrawal window open'
-    : timeRemaining > 86400
+    : timeRemaining > SECONDS_PER_DAY
       ? 'Long lock remaining'
       : 'Near unlock';
   const timeStateLabel = canWithdrawNow
     ? 'Ready now'
-    : timeRemaining > 86400
+    : timeRemaining > SECONDS_PER_DAY
       ? 'Still locked'
       : 'Unlocking soon';
   const lastUpdatedLabel = lastUpdated
