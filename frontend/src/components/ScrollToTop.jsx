@@ -12,12 +12,16 @@ import './ScrollToTop.css';
  * // Add to main layout
  * <ScrollToTop />
  */
+
+/** The scroll distance in pixels before the button becomes visible. */
+const SCROLL_THRESHOLD = 300;
+
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
+      if (window.pageYOffset > SCROLL_THRESHOLD) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
