@@ -44,15 +44,15 @@ export function EmptyState({
       )}
 
       {eyebrow && <p className="empty-state-eyebrow">{eyebrow}</p>}
-      
+
       {title && <h3 className="empty-state-title">{title}</h3>}
-      
+
       {description && (
         <p className="empty-state-description">{description}</p>
       )}
 
       {note && <p className="empty-state-note">{note}</p>}
-      
+
       <div className="empty-state-actions">
         {action && (
           <div className="empty-state-action">{action}</div>
@@ -71,14 +71,21 @@ export function EmptyState({
  * @param {Function} [props.onCreateVault] - Callback to trigger vault creation
  * @returns {JSX.Element} Empty state with vault creation prompt
  */
+
+const NO_VAULTS_MESSAGES = {
+  TITLE: "No vaults yet",
+  DESCRIPTION: "Create your first time-locked vault to start earning rewards and establish your unlock schedule.",
+  NOTE: "A first vault gives you live protocol stats, transaction history, and a concrete reward projection to monitor."
+};
+
 export function NoVaultsEmptyState({ onCreateVault }) {
   return (
     <EmptyState
       icon={<VaultIcon />}
       eyebrow="Start here"
-      title="No vaults yet"
-      description="Create your first time-locked vault to start earning rewards and establish your unlock schedule."
-      note="A first vault gives you live protocol stats, transaction history, and a concrete reward projection to monitor."
+      title={NO_VAULTS_MESSAGES.TITLE}
+      description={NO_VAULTS_MESSAGES.DESCRIPTION}
+      note={NO_VAULTS_MESSAGES.NOTE}
       action={
         onCreateVault && (
           <button className="empty-state-button" onClick={onCreateVault}>
@@ -100,14 +107,21 @@ export function NoVaultsEmptyState({ onCreateVault }) {
  * NoTransactionsEmptyState - Pre-configured empty state for empty transaction history.
  * @returns {JSX.Element} Empty state with transaction info message
  */
+
+const NO_TRANSACTIONS_MESSAGES = {
+  TITLE: "No transactions",
+  DESCRIPTION: "Your confirmed deposits, withdrawals, rewards, and emergency actions will appear here.",
+  NOTE: "Once you send a transaction, this panel becomes the quickest way to confirm what happened and when."
+};
+
 export function NoTransactionsEmptyState() {
   return (
     <EmptyState
       icon={<TransactionIcon />}
       eyebrow="Activity feed"
-      title="No transactions"
-      description="Your confirmed deposits, withdrawals, rewards, and emergency actions will appear here."
-      note="Once you send a transaction, this panel becomes the quickest way to confirm what happened and when."
+      title={NO_TRANSACTIONS_MESSAGES.TITLE}
+      description={NO_TRANSACTIONS_MESSAGES.DESCRIPTION}
+      note={NO_TRANSACTIONS_MESSAGES.NOTE}
     />
   );
 }
