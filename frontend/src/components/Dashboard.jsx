@@ -12,6 +12,8 @@ import { Skeleton } from './Skeleton';
 import { Tooltip } from './Tooltip';
 import './Dashboard.css';
 
+/** Conversion rate between microSTX and STX (1 STX = 1,000,000 microSTX). */
+const MICROSTX_PER_STX = 1_000_000;
 
 /**
  * Dashboard - Main landing page for TimeFi protocol.
@@ -31,7 +33,7 @@ export function Dashboard() {
   const location = useLocation();
   const [vaultSearch, setVaultSearch] = useState('');
   const [vaultSort, setVaultSort] = useState('newest');
-  
+
   // Fetch user vaults
   const { data: vaultIds, loading: vaultsLoading } = useReadOnly(
     'get-user-vaults',
@@ -46,7 +48,7 @@ export function Dashboard() {
   // Calculate user stats
   const userStats = useMemo(() => {
     if (!vaultIds) return { totalVaults: 0, activeVaults: 0 };
-    
+
     return {
       totalVaults: vaultIds.length,
       activeVaults: vaultIds.length, // Would filter by active status
@@ -141,7 +143,7 @@ export function Dashboard() {
           </div>
           <div className="dashboard-wallet-stat">
             <span className="dashboard-wallet-label">Available balance</span>
-            <strong>{(balance / 1_000_000).toLocaleString('en-US', { maximumFractionDigits: 4 })} STX</strong>
+            <strong>{(balance / MICROSTX_PER_STX).toLocaleString('en-US', { maximumFractionDigits: 4 })} STX</strong>
           </div>
           <div className="dashboard-wallet-stat">
             <span className="dashboard-wallet-label">Your vaults</span>
