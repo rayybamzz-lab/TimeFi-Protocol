@@ -84,21 +84,21 @@ export function Countdown({
           {showLabels && <span className="countdown-label">Days</span>}
         </div>
       )}
-      
+
       <div className="countdown-unit">
         <span className="countdown-value">{padZero(hours)}</span>
         {showLabels && <span className="countdown-label">Hours</span>}
       </div>
-      
+
       <div className="countdown-separator">:</div>
-      
+
       <div className="countdown-unit">
         <span className="countdown-value">{padZero(minutes)}</span>
         {showLabels && <span className="countdown-label">Mins</span>}
       </div>
-      
+
       <div className="countdown-separator">:</div>
-      
+
       <div className="countdown-unit">
         <span className="countdown-value">{padZero(secs)}</span>
         {showLabels && <span className="countdown-label">Secs</span>}
@@ -112,13 +112,18 @@ export function Countdown({
  * @param {number} totalSeconds - Total seconds to parse
  * @returns {{ days: number, hours: number, minutes: number, secs: number }} Time components
  */
+
+const SECONDS_PER_MINUTE = 60;
+const SECONDS_PER_HOUR = 3600;
+const SECONDS_PER_DAY = 86400;
+
 function parseTime(totalSeconds) {
   const safeSeconds = Math.max(0, Math.floor(totalSeconds || 0));
-  const days = Math.floor(safeSeconds / 86400);
-  const hours = Math.floor((safeSeconds % 86400) / 3600);
-  const minutes = Math.floor((safeSeconds % 3600) / 60);
-  const secs = safeSeconds % 60;
-  
+  const days = Math.floor(safeSeconds / SECONDS_PER_DAY);
+  const hours = Math.floor((safeSeconds % SECONDS_PER_DAY) / SECONDS_PER_HOUR);
+  const minutes = Math.floor((safeSeconds % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE);
+  const secs = safeSeconds % SECONDS_PER_MINUTE;
+
   return { days, hours, minutes, secs };
 }
 
