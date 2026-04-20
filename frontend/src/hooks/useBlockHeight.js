@@ -11,6 +11,8 @@ const ACTIVE_NETWORK =
         ? 'mainnet'
         : 'testnet';
 
+const BLOCK_POLLING_INTERVAL_MS = 60000;
+
 /**
  * useBlockHeight - Fetch and poll current Stacks blockchain height.
  *
@@ -53,7 +55,7 @@ export function useBlockHeight() {
         fetchBlockHeight();
 
         // Poll every 60 seconds
-        const interval = setInterval(fetchBlockHeight, 60000);
+        const interval = setInterval(fetchBlockHeight, BLOCK_POLLING_INTERVAL_MS);
         return () => clearInterval(interval);
     }, [fetchBlockHeight]);
 
