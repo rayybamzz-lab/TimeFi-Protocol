@@ -7,8 +7,11 @@ import { LOCK_PERIODS, MIN_DEPOSIT, MAX_DEPOSIT } from '../config/contracts';
  * user inputs to ensure data integrity before contract interactions.
  *
  * @module utils/validation
+ * @module utils/validation
  * @author adekunlebamz
  */
+
+const BASE58_REGEX = /^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]+$/;
 
 /**
  * validateAddress - Validate a Stacks blockchain address format.
@@ -45,8 +48,7 @@ export function validateAddress(address) {
   }
 
   // Check for valid base58 characters (no 0, O, I, l)
-  const base58Regex = /^[123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz]+$/;
-  if (!base58Regex.test(address)) {
+  if (!BASE58_REGEX.test(address)) {
     return { valid: false, error: 'Address contains invalid characters (non-base58)' };
   }
 
@@ -197,12 +199,12 @@ export function validateWithdrawal(vault, currentHeight) {
   }
 
   const unlockHeight = vault.depositHeight + vault.lockPeriod;
-  
+
   if (currentHeight < unlockHeight) {
     const blocksRemaining = unlockHeight - currentHeight;
-    return { 
-      valid: false, 
-      error: `Vault locked. ${blocksRemaining.toLocaleString()} blocks remaining` 
+    return {
+      valid: false,
+      error: `Vault locked. ${blocksRemaining.toLocaleString()} blocks remaining`
     };
   }
 
