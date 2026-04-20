@@ -173,22 +173,22 @@ export async function vote({ proposalId, vaultId, inFavor, onFinish, onCancel })
   });
 }
 
+const BASE_FEES = Object.freeze({
+  'create-vault': 5000,
+  'request-withdraw': 3000,
+  'request-emergency-withdraw': 4000,
+  'request-claim-rewards': 3000,
+  'cast-vote': 2000,
+});
+const DEFAULT_FEE = 3000;
+
 /**
  * Estimate transaction fee
  * @param {string} functionName - Contract function name
  * @returns {number} Estimated fee in microSTX
  */
 export function estimateFee(functionName) {
-  // Base fees for different operations (in microSTX)
-  const fees = Object.freeze({
-    'create-vault': 5000,
-    'request-withdraw': 3000,
-    'request-emergency-withdraw': 4000,
-    'request-claim-rewards': 3000,
-    'cast-vote': 2000,
-  });
-  
-  return fees[functionName] ?? 3000;
+  return BASE_FEES[functionName] ?? DEFAULT_FEE;
 }
 
 /**
