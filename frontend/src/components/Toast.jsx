@@ -11,6 +11,16 @@ import './Toast.css';
 // Create context for toast notifications
 const ToastContext = createContext(null);
 
+const DEFAULT_TOAST_DURATION = 5000;
+
+const TOAST_ICONS = {
+  success: '✓',
+  error: '✕',
+  warning: '⚠',
+  info: 'ℹ',
+  default: '',
+};
+
 /**
  * ToastProvider - Context provider for toast notifications.
  *
@@ -28,7 +38,7 @@ export function ToastProvider({ children }) {
     const id = Date.now() + Math.random();
     const newToast = {
       id,
-      duration: 5000,
+      duration: DEFAULT_TOAST_DURATION,
       ...toast,
     };
 
@@ -94,18 +104,10 @@ function ToastContainer({ toasts, onRemove }) {
 function ToastItem({ toast, onRemove }) {
   const { id, message, variant, title, action } = toast;
 
-  const icons = {
-    success: '✓',
-    error: '✕',
-    warning: '⚠',
-    info: 'ℹ',
-    default: '',
-  };
-
   return (
     <div className={`toast toast-${variant}`} role="alert">
-      {icons[variant] && (
-        <span className="toast-icon">{icons[variant]}</span>
+      {TOAST_ICONS[variant] && (
+        <span className="toast-icon">{TOAST_ICONS[variant]}</span>
       )}
       <div className="toast-content">
         <div className="toast-topline">
@@ -119,8 +121,8 @@ function ToastItem({ toast, onRemove }) {
           </button>
         )}
       </div>
-      <button 
-        className="toast-close" 
+      <button
+        className="toast-close"
         onClick={() => onRemove(id)}
         aria-label="Close"
       >
@@ -150,11 +152,11 @@ function ToastItem({ toast, onRemove }) {
  */
 export function useToast() {
   const context = useContext(ToastContext);
-  
+
   if (!context) {
     throw new Error('useToast must be used within a ToastProvider');
   }
-  
+
   return context;
 }
 
