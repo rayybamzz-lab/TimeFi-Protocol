@@ -1,6 +1,13 @@
 import React from 'react';
 import './StatsCard.css';
 
+const RefreshIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M23 4v6h-6M1 20v-6h6" />
+    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+  </svg>
+);
+
 /**
  * StatsCard - Metric display card for dashboard statistics.
  *
@@ -61,28 +68,25 @@ export function StatsCard({
             onClick={onRefresh}
             aria-label={`Refresh ${label}`}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M23 4v6h-6M1 20v-6h6" />
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
-            </svg>
+            <RefreshIcon />
           </button>
         )}
       </div>
 
-      
+
       <div className="stats-content">
         <span className="stats-label">{label}</span>
-        
+
         <div className="stats-values">
           <span className="stats-value">{value}</span>
-          
+
           {change !== undefined && (
             <span className={`stats-change ${change >= 0 ? 'stats-change-positive' : 'stats-change-negative'}`}>
               {change >= 0 ? '↑' : '↓'} {Math.abs(change)}%
             </span>
           )}
         </div>
-        
+
         {subValue && <span className="stats-subvalue">{subValue}</span>}
       </div>
     </div>
