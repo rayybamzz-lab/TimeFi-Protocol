@@ -14,6 +14,8 @@ import { StacksMainnet, StacksTestnet } from '@stacks/network';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { STORAGE_KEYS } from '../utils/constants';
 
+const BALANCE_REFRESH_INTERVAL_MS = 60000;
+
 /**
  * WalletContext - React Context for wallet connection state management.
  *
@@ -99,7 +101,7 @@ export function WalletProvider({ children }) {
     };
 
     fetchBalance();
-    const interval = setInterval(fetchBalance, 60000);
+    const interval = setInterval(fetchBalance, BALANCE_REFRESH_INTERVAL_MS);
 
     return () => {
       mounted = false;
