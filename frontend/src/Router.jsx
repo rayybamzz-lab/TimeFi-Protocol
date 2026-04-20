@@ -80,14 +80,13 @@ export function AppRouter() {
       <ScrollManager />
       <Header />
       <main className="app-main" id="app-main-content" tabIndex={-1} aria-label="Main content">
-        <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
 
           <Routes>
             {/* Main routes */}
             <Route path="/" element={<Dashboard />} />
             <Route path="/vault/:id" element={<VaultDetails />} />
-            
+
             {/* 404 fallback */}
             <Route path="/404" element={<NotFound />} />
             <Route path="*" element={<Navigate to="/404" replace />} />
