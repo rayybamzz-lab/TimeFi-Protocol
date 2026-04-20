@@ -8,6 +8,9 @@ import { estimateFee } from '../services/transactions';
 import { useToast } from './Toast';
 import './CreateVaultForm.css';
 
+/** Expected number of Stacks blocks produced in a 24 hour period (approx 10 min/block) */
+const BLOCKS_PER_DAY = 144;
+
 /**
  * CreateVaultForm - Form for creating new time-locked vaults.
  *
@@ -33,7 +36,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
   const { createVault, loading } = useContract();
   const { blockHeight } = useBlockHeight();
   const { toast } = useToast();
-  
+
   const [amount, setAmount] = useState('');
   const [lockPeriod, setLockPeriod] = useState(null);
   const [errors, setErrors] = useState({});
@@ -49,7 +52,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
   const expectedRewards = selectedPeriod && parsedAmount > 0
     ? (parsedAmount * selectedPeriod.apy) / 100
     : 0;
-  const unlockDays = selectedPeriod ? Math.ceil(selectedPeriod.blocks / 144) : null;
+  const unlockDays = selectedPeriod ? Math.ceil(selectedPeriod.blocks / BLOCKS_PER_DAY) : null;
   const unlockBlock = selectedPeriod && blockHeight ? blockHeight + selectedPeriod.blocks : null;
   const allocationPercent = spendableBalance > 0
     ? Math.min((parsedAmount / spendableBalance) * 100, 100)
@@ -67,7 +70,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     const validation = validateVaultCreation({
       amount,
       lockPeriod,
@@ -108,7 +111,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
     label: period.label,
     blocks: period.blocks,
     apy: period.apy,
-    days: Math.ceil(period.blocks / 144),
+    days: Math.ceil(period.blocks / BLOCKS_PER_DAY),
   }));
   const maxApy = Math.max(...lockPeriodOptions.map((option) => option.apy));
 
@@ -132,7 +135,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
             Balance: {balanceInSTX.toLocaleString()} STX (reserving {feeReserveSTX.toFixed(3)} STX fee)
           </span>
         </label>
-        
+
         <div className="form-input-group">
           <input
             type="number"
@@ -189,7 +192,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
             </button>
           ))}
         </div>
-        
+
         {errors.amount && (
           <span className="form-error">{errors.amount}</span>
         )}
@@ -197,7 +200,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
 
       <div className="form-section">
         <label className="form-label">Lock Period</label>
-        
+
         <div className="lock-period-grid">
           {lockPeriodOptions.map((option) => (
             <button
@@ -221,7 +224,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
             </button>
           ))}
         </div>
-        
+
         {errors.lockPeriod && (
           <span className="form-error">{errors.lockPeriod}</span>
         )}
@@ -276,7 +279,7 @@ export function CreateVaultForm({ onSuccess, onClose }) {
             Cancel
           </button>
         )}
-        
+
         <button
           type="submit"
           className="form-button form-button-primary"
